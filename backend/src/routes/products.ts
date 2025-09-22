@@ -6,7 +6,13 @@ const router = Router();
 router.get("/", async (req: Request, res: Response) => {
   const page = Math.max(parseInt((req.query.page as string) || "1", 10), 1);
   const limit = Math.min(
-    Math.max(parseInt((req.query.limit as string) || "10", 10), 1),
+    Math.max(
+      parseInt(
+        (req.query.limit as string) || (req.query.pageSize as string) || "10",
+        10
+      ),
+      1
+    ),
     100
   );
 
@@ -33,8 +39,8 @@ router.get("/search", async (req: Request, res: Response) => {
   const like = `%${q}%`;
 
   const items = await db("products")
-    .whereILike("name", like)
-    .orWhereILike("code", like)
+    .whereLike("name", like)
+    .orWhereLike("code", like)
     .orderBy("id", "asc")
     .limit(50);
 
