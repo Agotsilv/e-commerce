@@ -33,6 +33,7 @@ router.get("/", async (req: Request, res: Response) => {
       "cart_items.product_id",
       "products.name as product_name",
       "products.code as product_code",
+      "products.stock",
       "cart_items.quantity",
       "cart_items.unit_price"
     );
