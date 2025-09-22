@@ -16,7 +16,6 @@ app.use(cors());
 app.use(express.json());
 
 // ROTAS COM AUTENTICAÇÃO
-app.use(authMiddleware);
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
