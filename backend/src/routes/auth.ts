@@ -23,11 +23,10 @@ router.post(
         error: { message: "Dados inválidos", details: errors.array() },
       });
     }
-    const { name, email, password, token } = req.body as {
+    const { name, email, password } = req.body as {
       name: string;
       email: string;
       password: string;
-      token: string;
     };
     const existing = await db("users").where({ email }).first();
     if (existing) {
@@ -40,11 +39,15 @@ router.post(
       name,
       email,
       password_hash: passwordHash,
-      token,
     });
-    return res
-      .status(201)
-      .json({ success: true, data: { id, name, email, token } });
+
+    // Generate JWT token
+    const secret = process.env.JWT_SECRET || "dev_secret_change_me";
+    const token = jwt.sign({ id, email }, secret, {
+      expiresIn: "1d",
+    });
+
+    return res.status(201).json({ success: true, data: { token } });
   }
 );
 
