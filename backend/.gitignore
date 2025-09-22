@@ -28,10 +28,6 @@ coverage/lcov-report/
 .env.local
 .env.*.local
 
-# Database (SQLite)
-database.sqlite
-database.sqlite-journal
-
 # Knex local overrides
 knexfile.local.js
 
