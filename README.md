@@ -21,7 +21,7 @@ Antes de começar, certifique-se de ter instalado:
 ### 1. Clone o repositório
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/Agotsilv/e-commerce.git
 cd e-commerce
 ```
 
@@ -43,8 +43,6 @@ PORT=3000
 DB_FILE=./database.sqlite
 JWT_SECRET=sua_chave_secreta_jwt_aqui
 ```
-
-**⚠️ Importante**: Substitua `sua_chave_secreta_jwt_aqui` por uma string aleatória e segura para produção.
 
 #### 2.3. Configurar o banco de dados
 
